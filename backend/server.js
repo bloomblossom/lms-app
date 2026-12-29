@@ -11,9 +11,15 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
 
+app.use('/api/auth', require('./src/routes/authRoutes'));
+
+
 app.get('/', (req, res) => {
   res.json({ success: true, message: 'LMS API is running' });
 });
+
+app.use(require('./src/middleware/errorHandler'));
+
 
 const PORT = process.env.PORT || 5000;
 
