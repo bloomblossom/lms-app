@@ -18,6 +18,7 @@ app.get('/', (req, res) => {
   res.json({ success: true, message: 'LMS API is running' });
 });
 
+app.use('/api/users', require('./src/routes/userRoutes'));
 app.use(require('./src/middleware/errorHandler'));
 
 
