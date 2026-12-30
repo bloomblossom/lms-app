@@ -12,5 +12,8 @@ const schema = new mongoose.Schema({
   dueDate: Date,
   returnedAt: Date,
 }, { timestamps: true });
-
+schema.virtual('isOverdue').get(function () { return this.status === 'Borrowed' && this.dueDate < new Date(); });
+schema.set('toJSON', { virtuals: true });
 module.exports = mongoose.model('Loan', schema);
+
+
