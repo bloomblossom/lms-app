@@ -19,6 +19,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/users', require('./src/routes/userRoutes'));
+app.use('/api/resources', require('./src/routes/resourceRoutes'));
 app.use(require('./src/middleware/errorHandler'));
 
 
