@@ -23,6 +23,7 @@ app.use('/api/resources', require('./src/routes/resourceRoutes'));
 app.use('/api/loans', require('./src/routes/loanRoutes'));
 app.use('/api/visits', require('./src/routes/visitRoutes'));
 app.use('/api/admin', require('./src/routes/adminRoutes'));
+app.use('/api/docs', require('./src/routes/docsRoutes'));
 app.use(require('./src/middleware/errorHandler'));
 
 
